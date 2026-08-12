@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dapurku</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <section class="view-panel active" id="loginView">
+
+        <div class="auth-shell">
+
+            <div class="auth-brand">
+                <span class="small-title">DAPURKU</span>
+                <h1>
+                    Masuk ke akun Anda
+                </h1>
+                <p>
+                    Silakan masukkan username dan password untuk masuk ke aplikasi sesuai peran Anda.
+                </p>
+            </div>
+
+            <form class="auth-card" id="loginForm">
+
+                <label class="auth-label">
+                    Username
+                    <input type="text" id="usernameInput" placeholder="Masukkan username" required>
+                </label>
+
+                <label class="auth-label">
+                    Password
+                    <input type="password" id="passwordInput" placeholder="Masukkan password" required>
+                </label>
+
+                <button type="submit" class="auth-submit">Masuk</button>
+                <p class="auth-hint">Contoh akun: pembeli, supplier, atau driver.</p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <section class="view-panel" id="homeView">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-text">
+
+            <span class="small-title">
+                DAPURKU
+            </span>
+
+            <h1>
+                Your kitchen
+                <br>
+                <strong>is growing.</strong>
+            </h1>
+
+        </div>
+
+        <button class="circle-button" id="openCartBtn" title="Keranjang">
+            <i data-lucide="shopping-cart"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="circle-button">
+            <i data-lucide="heart"></i>
+        </button>
+
+        <button class="circle-button" id="openCommunityBtnCustomer" title="Komunitas">
+            <i data-lucide="users"></i>
+        </button>
+
+        <button class="circle-button" id="openProfileBtnCustomer" title="Profil">
+            <i data-lucide="user"></i>
+        </button>
+
+    </header>
+
+
+    <!-- SEARCH -->
+    <section class="search-container">
+
+        <div class="search-box">
+
+            <i data-lucide="search"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari bahan atau menu..."
+            >
+
+            <i data-lucide="mic"></i>
+
+        </div>
+
+        <button class="filter-button">
+            <i data-lucide="sliders-horizontal"></i>
+        </button>
+
+    </section>
+
+
+    <!-- CATEGORY -->
+    <section class="categories">
+
+        <button
+            class="category active"
+            data-category="all"
+        >
+
+            <div class="category-image">
+                <img
+                    src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=200&q=80"
+                    alt="Semua"
+                >
+            </div>
+
+            <span>Semua</span>
+
+        </button>
+
+
+        <button
+            class="category"
+            data-category="protein"
+        >
+
+            <div class="category-image">
+                <img
+                    src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=200&q=80"
+                    alt="Protein"
+                >
+            </div>
+
+            <span>Protein</span>
+
+        </button>
+
+
+        <button
+            class="category"
+            data-category="sayur"
+        >
+
+            <div class="category-image">
+                <img
+                    src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=200&q=80"
+                    alt="Sayuran"
+                >
+            </div>
+
+            <span>Sayuran</span>
+
+        </button>
+
+
+        <button
+            class="category"
+            data-category="buah"
+        >
+
+            <div class="category-image">
+                <img
+                    src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=200&q=80"
+                    alt="Buah"
+                >
+            </div>
+
+            <span>Buah</span>
+
+        </button>
+
+
+        <button
+            class="category"
+            data-category="bumbu"
+        >
+
+            <div class="category-image">
+                <img
+                    src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=200&q=80"
+                    alt="Bumbu"
+                >
+            </div>
+
+            <span>Bumbu</span>
+
+        </button>
+
+    </section>
+
+
+    <!-- SECTION TITLE -->
+    <section class="section-title">
+
+        <div>
+
+            <span>
+                Rekomendasi untukmu
+            </span>
+
+            <h2>
+                Popular
+                <strong>Ingredients</strong>
+            </h2>
+
+        </div>
+
+        <button>
+            Lihat semua
+        </button>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section
+        class="products"
+        id="productGrid"
+    ></section>
+
+
+    <!-- CART & PAYMENTS -->
+    <section class="cart-panel" id="cartPanel">
+
+        <div class="cart-shell">
+            <div class="cart-header">
+                <div>
+                    <span class="small-title">KERANJANG</span>
+                    <h2>Item yang dipilih</h2>
+                    <p>Tambah bahan lalu pilih metode pembayaran.</p>
+                </div>
+                <button class="arrow-button" id="closeCartBtn" title="Tutup">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Keranjang kosong. Pilih bahan untuk mulai belanja.</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Total</span>
+                    <strong id="cartTotal">Rp 0</strong>
+                </div>
+                <button id="checkoutButton" class="auth-submit">Bayar Sekarang</button>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="payment-panel" id="paymentPanel">
+        <div class="payment-shell">
+            <div class="payment-header">
+                <div>
+                    <span class="small-title">PEMBAYARAN</span>
+                    <h2>Pilih Metode</h2>
+                    <p>Bayar belanjaanmu melalui metode berikut.</p>
+                </div>
+                <button class="arrow-button" id="closePaymentBtn" title="Tutup">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="payment-summary">
+                <div class="summary-row">
+                    <span>Total Pesanan</span>
+                    <strong id="paymentTotal">Rp 0</strong>
+                </div>
+            </div>
+
+            <div class="payment-options" id="paymentOptions">
+                <button type="button" class="payment-option active" data-payment="e-wallet">E-Wallet</button>
+                <button type="button" class="payment-option" data-payment="qris">QRIS</button>
+                <button type="button" class="payment-option" data-payment="m-bankin">M-Bangkin</button>
+                <button type="button" class="payment-option" data-payment="cash">Cash</button>
+            </div>
+
+            <button id="paymentConfirmButton" class="auth-submit">Konfirmasi Pembayaran</button>
+            <button type="button" class="secondary-button" id="backToCartBtn">Kembali ke Keranjang</button>
+            <p class="payment-hint">Bayar cash saat barang diantar jika memilih metode Cash.</p>
+        </div>
+    </section>
+
+    <!-- IDEA CARD -->
+    <section class="idea-card">
+
+        <div class="idea-icon">
+            <i data-lucide="chef-hat"></i>
+        </div>
+
+        <div class="idea-content">
+
+            <small>
+                IDE HARI INI
+            </small>
+
+            <h3>
+                Masak lebih praktis
+                dari stok dapurmu.
+            </h3>
+
+            <p>
+                Temukan menu berdasarkan
+                bahan yang tersedia.
+            </p>
+
+        </div>
+
+        <button class="arrow-button">
+            <i data-lucide="arrow-up-right"></i>
+        </button>
+
+    </section>
+
+    <section class="view-panel" id="communityView">
+        <div class="detail-shell">
+            <div class="detail-hero soft">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                    <div>
+                        <span class="detail-badge">KOMUNITAS</span>
+                        <h2>Komunitas Dapurku</h2>
+                        <p>Bergabung di ruang diskusi bersama, dari global sampai komunitas per peran.</p>
+                    </div>
+                    <button id="communityBackButton" class="arrow-button" title="Kembali">
+                        <i data-lucide="corner-up-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="community-tabs" id="communityTabs">
+                <button type="button" class="community-tab active" data-community="global">Global</button>
+                <button type="button" class="community-tab" data-community="customer">Pembeli</button>
+                <button type="button" class="community-tab" data-community="supplier">Supplier</button>
+                <button type="button" class="community-tab" data-community="driver">Driver</button>
+            </div>
+
+            <div class="community-messages" id="communityMessages"></div>
+
+            <div class="community-post-box">
+                <textarea id="communityInput" rows="3" placeholder="Tulis ide, berbagi resep, atau kirim gambar bahan..." autocomplete="off"></textarea>
+                <div class="community-compose">
+                    <div class="community-attachments">
+                        <label for="communityImageInput" class="attach-button">
+                            <i data-lucide="image"></i>
+                            <span>Tambahkan foto</span>
+                        </label>
+                        <input type="file" id="communityImageInput" accept="image/*" hidden>
+                    </div>
+                    <button type="button" id="communitySendButton" class="auth-submit">Kirim</button>
+                </div>
+                <div class="community-image-preview" id="communityImagePreview"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="view-panel" id="stockView">
+
+        <div class="detail-shell">
+
+            <div class="detail-hero">
+                <span class="detail-badge">STOK DAPUR</span>
+                <h2>Kelola bahan yang kamu punya</h2>
+                <p>Perbarui stok harianmu dan dapatkan rekomendasi yang lebih relevan.</p>
+            </div>
+
+            <div class="detail-stack">
+
+                <article class="detail-card">
+                    <div class="detail-card-top">
+                        <span class="detail-pill">Hari ini</span>
+                        <span class="detail-count">6 bahan</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li><span>Tomat</span><strong>2 pcs</strong></li>
+                        <li><span>Telur</span><strong>10 butir</strong></li>
+                        <li><span>Brokoli</span><strong>1 bonggol</strong></li>
+                    </ul>
+                </article>
+
+                <article class="detail-card">
+                    <div class="detail-card-top">
+                        <span class="detail-pill">Butuh dibeli</span>
+                        <span class="detail-count">2 item</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li><span>Cabai</span><strong>Hampir habis</strong></li>
+                        <li><span>Daging sapi</span><strong>Siap dipakai</strong></li>
+                    </ul>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="view-panel" id="resepView">
+
+        <div class="detail-shell">
+
+            <div class="detail-hero alt">
+                <span class="detail-badge">REKOMENDASI RESEP</span>
+                <h2>Masak cepat dari bahan yang ada</h2>
+                <p>Pilih resep yang cocok dengan stok dapurmu tanpa bingung.</p>
+            </div>
+
+            <div class="detail-stack">
+
+                <article class="detail-card recipe-card">
+                    <div class="detail-card-top">
+                        <span class="detail-pill">10 menit</span>
+                        <span class="detail-count">Tomat + Telur</span>
+                    </div>
+                    <h3>Telur Ceplok Tomat</h3>
+                    <p>Menu simpel yang cocok untuk sarapan atau makan malam ringan.</p>
+                </article>
+
+                <article class="detail-card recipe-card">
+                    <div class="detail-card-top">
+                        <span class="detail-pill">20 menit</span>
+                        <span class="detail-count">Brokoli + Daging</span>
+                    </div>
+                    <h3>Stir Fry Brokoli</h3>
+                    <p>Sehat, cepat, dan tetap terasa hangat dan nyaman di rumah.</p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="view-panel" id="profilView">
+
+        <div class="detail-shell">
+
+            <div class="detail-hero soft">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                    <div>
+                        <span class="detail-badge">PROFIL</span>
+                        <h2 id="profileName">Nama Pengguna</h2>
+                        <p id="profileRole">Role: -</p>
+                    </div>
+                    <div>
+                        <button id="profileBackButton" class="arrow-button" title="Kembali">
+                            <i data-lucide="corner-up-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-stack">
+
+                <article class="detail-card">
+                    <div class="profile-row">
+                        <div class="avatar" id="profileAvatar">U</div>
+                        <div>
+                            <h3 id="profileDisplayName">Pengguna Demo</h3>
+                            <p id="profileExtra">Informasi akun singkat akan ditampilkan di sini.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="detail-card">
+                    <div class="detail-card-top">
+                        <span class="detail-pill">Aksi</span>
+                        <span class="detail-count">Pengaturan</span>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:8px;">
+                        <button id="profileLogoutButton" class="auth-submit" style="padding:8px 12px;border-radius:12px;">Log out</button>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="view-panel" id="supplierView">
+
+        <div class="dashboard-shell">
+
+            <div class="dashboard-hero green">
+                <span class="detail-badge">SUPPLIER</span>
+                <h2>Kelola toko dan penjualan pasar</h2>
+                <p>Pantau stok, penjualan, dan lokasi toko untuk memperluas jangkauan pelanggan.</p>
+                <div style="position:absolute;right:18px;top:18px;display:flex;gap:8px;align-items:center;">
+                    <button id="openCommunityBtnSupplier" class="arrow-button" title="Komunitas">
+                        <i data-lucide="users"></i>
+                    </button>
+                    <button id="openProfileBtnSupplier" class="arrow-button" title="Profil">
+                        <i data-lucide="user"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <span class="status-pill">Stok tersedia</span>
+                        <strong>24 item</strong>
+                    </div>
+                    <ul class="mini-list">
+                        <li><span>Tomat</span><strong>38 kg</strong></li>
+                        <li><span>Telur</span><strong>120 butir</strong></li>
+                        <li><span>Brokoli</span><strong>18 bonggol</strong></li>
+                    </ul>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <span class="status-pill">Omset</span>
+                        <strong>Hari ini</strong>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Rp 4,2 juta</h3>
+                        <p>Penjualan harian naik 12% dari kemarin.</p>
+                    </div>
+                </article>
+
+                <article class="dashboard-card wide">
+                    <div class="dashboard-card-top">
+                        <span class="status-pill">Lokasi toko</span>
+                        <strong>Pasar Tradisional</strong>
+                    </div>
+                    <div class="map-placeholder">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <h3>Jl. Pahlawan No. 12</h3>
+                            <p>Alamat toko dan rute pengantaran akan terhubung dengan Google Maps.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="view-panel" id="driverView">
+
+        <div class="dashboard-shell">
+
+            <div class="dashboard-hero orange">
+                <span class="detail-badge">DRIVER</span>
+                <h2>Terima pesanan dan antar barang dengan cepat</h2>
+                <p>Jaga komunikasi dengan pembeli dan supplier agar pengiriman berjalan lancar.</p>
+                <div style="position:absolute;right:18px;top:18px;display:flex;gap:8px;align-items:center;">
+                    <button id="openCommunityBtnDriver" class="arrow-button" title="Komunitas">
+                        <i data-lucide="users"></i>
+                    </button>
+                    <button id="openProfileBtnDriver" class="arrow-button" title="Profil">
+                        <i data-lucide="user"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <span class="status-pill">Notifikasi</span>
+                        <strong>3 baru</strong>
+                    </div>
+                    <ul class="mini-list">
+                        <li><span>Pesanan tomat</span><strong>10 menit</strong></li>
+                        <li><span>Pesanan telur</span><strong>25 menit</strong></li>
+                        <li><span>Pesanan brokoli</span><strong>40 menit</strong></li>
+                    </ul>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-top">
+                        <span class="status-pill">Rute aktif</span>
+                        <strong>2 lokasi</strong>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Jl. Merdeka → rumah pembeli</h3>
+                        <p>Jarak tempuh 8,4 km dan estimasi 18 menit.</p>
+                    </div>
+                </article>
+
+                <article class="dashboard-card wide">
+                    <div class="dashboard-card-top">
+                        <span class="status-pill">Pickup & Delivery</span>
+                        <strong>Siap jalan</strong>
+                    </div>
+                    <div class="map-placeholder">
+                        <i data-lucide="truck"></i>
+                        <div>
+                            <h3>Ambil di supplier, antar ke konsumen</h3>
+                            <p>Lokasi pickup dan tujuan akan ditampilkan di peta saat integrasi Google Maps selesai.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>                                                                                                                                                                                                                                                                 
+</html>
